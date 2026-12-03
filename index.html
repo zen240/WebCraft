@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>WebCraft — Полное обучение созданию сайтов</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --accent: #10b981;
+            --danger: #ef4444;
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --radius-lg: 20px;
+            --radius-md: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 12px 22px;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.15s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1.5px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            background-color: #f1f5f9;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: #ffffff;
+        }
+
+        .btn-danger:hover {
+            background-color: #dc2626;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-main);
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, var(--primary), #4f46e5);
+            color: #ffffff;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 16px;
+        }
+
+        /* Дизайн для компьютера */
+        @media (min-width: 769px) {
+            body {
+                padding-bottom: 40px;
+            }
+
+            .mobile-bottom-nav {
+                display: none;
+            }
+
+            header {
+                background-color: rgba(255, 255, 255, 0.9);
+                backdrop-filter: blur(10px);
+                padding: 16px 6%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid var(--border);
+                position: sticky;
+                top: 0;
+                z-index: 100;
+            }
+
+            .desktop-nav {
+                display: flex;
+                align-items: center;
+                gap: 28px;
+            }
+
+            .desktop-nav a {
+                text-decoration: none;
+                color: var(--text-muted);
+                font-weight: 500;
+                font-size: 15px;
+                transition: color 0.2s;
+            }
+
+            .desktop-nav a:hover {
+                color: var(--primary);
+            }
+
+            .container {
+                max-width: 1140px;
+                margin: 0 auto 48px;
+                padding: 0 24px;
+            }
+
+            .hero {
+                max-width: 1140px;
+                margin: 40px auto 50px;
+                padding: 56px;
+                background-color: var(--bg-card);
+                border-radius: var(--radius-lg);
+                border: 1px solid var(--border);
+                display: grid;
+                grid-template-columns: 1.2fr 0.8fr;
+                gap: 40px;
+                align-items: center;
+                box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+            }
+
+            .hero h1 {
+                font-size: 40px;
+                line-height: 1.15;
+                margin-bottom: 16px;
+                letter-spacing: -0.02em;
+            }
+
+            .hero p {
+                font-size: 17px;
+                color: var(--text-muted);
+                margin-bottom: 28px;
+            }
+
+            .hero-code-preview {
+                background-color: #0f172a;
+                color: #e2e8f0;
+                padding: 24px;
+                border-radius: 16px;
+                font-family: monospace;
+                font-size: 13px;
+                line-height: 1.7;
+                box-shadow: 0 15px 35px rgba(15, 23, 42, 0.15);
+            }
+
+            .modules-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+
+            .module-card {
+                background-color: var(--bg-card);
+                padding: 28px;
+                border-radius: var(--radius-lg);
+                border: 1px solid var(--border);
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                transition: transform 0.2s, box-shadow 0.2s;
+            }
+
+            .module-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
+            }
+
+            .dev-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+            }
+
+            .modal {
+                width: 420px;
+                border-radius: var(--radius-lg);
+            }
+        }
+
+        /* Дизайн для телефона */
+        @media (max-width: 768px) {
+            body {
+                padding-bottom: 85px;
+            }
+
+            .desktop-nav {
+                display: none;
+            }
+
+            header {
+                background-color: var(--bg-card);
+                padding: 12px 16px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid var(--border);
+                position: sticky;
+                top: 0;
+                z-index: 100;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .container {
+                padding: 0 14px;
+                margin-bottom: 28px;
+            }
+
+            .hero {
+                margin: 14px;
+                padding: 24px 20px;
+                background: linear-gradient(145deg, #ffffff, #eff6ff);
+                border-radius: 18px;
+                border: 1px solid #dbeafe;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+                line-height: 1.25;
+                margin-bottom: 10px;
+            }
+
+            .hero p {
+                font-size: 14px;
+                color: var(--text-muted);
+                margin-bottom: 18px;
+            }
+
+            .hero .btn {
+                width: 100%;
+                padding: 14px;
+                font-size: 15px;
+            }
+
+            .hero-code-preview {
+                display: none;
+            }
+
+            .modules-grid {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .module-card {
+                background-color: var(--bg-card);
+                padding: 18px;
+                border-radius: 16px;
+                border: 1px solid var(--border);
+            }
+
+            .module-card h3 {
+                font-size: 17px;
+            }
+
+            .module-card p {
+                font-size: 13px;
+                margin-bottom: 14px;
+            }
+
+            .module-card .btn {
+                width: 100%;
+                padding: 12px;
+            }
+
+            .dev-grid {
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .mobile-bottom-nav {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background-color: rgba(255, 255, 255, 0.96);
+                backdrop-filter: blur(12px);
+                border-top: 1px solid var(--border);
+                display: flex;
+                justify-content: space-around;
+                padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+                z-index: 150;
+            }
+
+            .mobile-bottom-nav a {
+                text-decoration: none;
+                color: var(--text-muted);
+                font-size: 11px;
+                font-weight: 600;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 3px;
+            }
+
+            .mobile-bottom-nav a span.icon {
+                font-size: 18px;
+            }
+
+            .mobile-bottom-nav a:active {
+                color: var(--primary);
+            }
+
+            .modal-overlay {
+                align-items: flex-end !important;
+            }
+
+            .modal {
+                width: 100% !important;
+                max-width: 100% !important;
+                border-radius: 24px 24px 0 0 !important;
+                padding: 24px 20px 32px !important;
+            }
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .module-tag {
+            display: inline-block;
+            background-color: #eff6ff;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .module-tag.free {
+            background-color: #ecfdf5;
+            color: var(--accent);
+        }
+
+        .module-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .module-card p {
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .locked-notice {
+            display: block;
+            background-color: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .comments-section {
+            background-color: var(--bg-card);
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+        }
+
+        .comment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--border);
+            font-size: 15px;
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .comment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .comment-item {
+            background-color: var(--bg-main);
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .comment-author {
+            font-weight: 700;
+            color: var(--text-main);
+            font-size: 14px;
+        }
+
+        #devPanel {
+            display: none;
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            margin-top: 16px;
+            margin-bottom: 24px;
+            border: 2px solid var(--primary);
+        }
+
+        .dev-box {
+            background-color: #1e293b;
+            padding: 16px;
+            border-radius: var(--radius-md);
+        }
+
+        .dev-box h3 {
+            font-size: 15px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #334155;
+            color: #93c5fd;
+        }
+
+        .dev-list {
+            list-style: none;
+            max-height: 260px;
+            overflow-y: auto;
+            font-size: 13px;
+        }
+
+        .dev-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(3px);
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            padding: 28px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .modal h3 {
+            margin-bottom: 16px;
+            font-size: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            font-size: 16px;
+        }
+
+        .error-msg {
+            color: var(--danger);
+            font-size: 13px;
+            margin-bottom: 12px;
+            display: none;
+        }
+
+        .lesson-modal {
+            max-width: 650px !important;
+            width: 92% !important;
+            max-height: 85vh;
+            overflow-y: auto;
+            border-radius: 20px !important;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px 16px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <span class="logo-badge">&lt;/&gt;</span>
+            <span>WebCraft</span>
+        </div>
+
+        <nav class="desktop-nav">
+            <a href="#modules">Программа курса</a>
+            <a href="#browsers">Кроссбраузерность</a>
+            <a href="#comments">Вопросы учеников</a>
+        </nav>
+
+        <div id="authStatus">
+            <button class="btn" onclick="openModal()">Войти</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <section id="devPanel">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+                <div>
+                    <h2 style="font-size: 20px;">🛠 Режим разработчика</h2>
+                    <p style="color: #94a3b8; font-size: 13px;">Список всех учеников и управление комментариями.</p>
+                </div>
+                <button class="btn btn-danger" onclick="logout()">Выйти</button>
+            </div>
+
+            <div class="dev-grid">
+                <div class="dev-box">
+                    <h3>👥 Пользователи (<span id="usersCount">0</span>)</h3>
+                    <ul class="dev-list" id="devUsersList"></ul>
+                </div>
+
+                <div class="dev-box">
+                    <h3>💬 Все комментарии (<span id="devCommentsCount">0</span>)</h3>
+                    <ul class="dev-list" id="devCommentsList"></ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section class="hero" id="top">
+        <div>
+            <h1>Создавайте современные сайты для любых браузеров</h1>
+            <p>Полное пошаговое обучение: от первого тега HTML и стилей CSS до адаптации под смартфоны, добавления интерактивности на JavaScript и публикации в сети.</p>
+            <a href="#modules" class="btn">Перейти к урокам</a>
+        </div>
+        <div class="hero-code-preview">
+            <div style="color: #64748b; margin-bottom: 8px;">&lt;!-- Работает в Chrome, Safari, Firefox, Edge --&gt;</div>
+            <div><span style="color: #38bdf8;">&lt;!DOCTYPE html&gt;</span></div>
+            <div><span style="color: #f472b6;">&lt;html</span> <span style="color: #a7f3d0;">lang</span>=<span style="color: #fde047;">"ru"</span><span style="color: #f472b6;">&gt;</span></div>
+            <div>&nbsp;&nbsp;<span style="color: #f472b6;">&lt;body&gt;</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #f472b6;">&lt;h1&gt;</span>Мой первый сайт<span style="color: #f472b6;">&lt;/h1&gt;</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #f472b6;">&lt;button&gt;</span>Запустить<span style="color: #f472b6;">&lt;/button&gt;</span></div>
+            <div>&nbsp;&nbsp;<span style="color: #f472b6;">&lt;/body&gt;</span></div>
+            <div><span style="color: #f472b6;">&lt;/html&gt;</span></div>
+        </div>
+    </section>
+
+    <main class="container" id="modules">
+        <h2 class="section-title">Программа обучения</h2>
+        <div class="modules-grid">
+            <article class="module-card">
+                <div>
+                    <span class="module-tag free">Модуль 1 • Открытый доступ</span>
+                    <h3>HTML и CSS: Основа любого сайта</h3>
+                    <p>Как браузеры читают код. Создаём структуру страницы, настраиваем шрифты, цвета, отступы и проверяем отображение в Chrome, Safari и Firefox.</p>
+                </div>
+                <div class="module-access" data-free="true">
+                    <button class="btn" onclick="openLesson(1)">Открыть урок</button>
+                </div>
+            </article>
+
+            <article class="module-card">
+                <div>
+                    <span class="module-tag">Модуль 2 • По паролю</span>
+                    <h3>Адаптивная вёрстка (Телефон + ПК)</h3>
+                    <p>Работа с Flexbox, CSS Grid и медиа-запросами (@media). Делаем так, чтобы сайт одинаково удобно выглядел и на большом мониторе, и на экране смартфона.</p>
+                </div>
+                <div class="module-access" data-free="false" data-lesson="2">
+                    <span class="locked-notice">🔒 Войдите по паролю, чтобы открыть</span>
+                </div>
+            </article>
+
+            <article class="module-card">
+                <div>
+                    <span class="module-tag">Модуль 3 • По паролю</span>
+                    <h3>JavaScript и интерактивность</h3>
+                    <p>Оживляем интерфейс: всплывающие окна, проверка форм, сохранение данных в браузере пользователя (LocalStorage) без перезагрузки страницы.</p>
+                </div>
+                <div class="module-access" data-free="false" data-lesson="3">
+                    <span class="locked-notice">🔒 Войдите по паролю, чтобы открыть</span>
+                </div>
+            </article>
+
+            <article class="module-card">
+                <div>
+                    <span class="module-tag">Модуль 4 • По паролю</span>
+                    <h3>Домен, хостинг и публикация в сети</h3>
+                    <p>Как выложить готовые файлы в интернет, подключить бесплатный HTTPS-сертификат и сделать сайт доступным для всех пользователей мира.</p>
+                </div>
+                <div class="module-access" data-free="false" data-lesson="4">
+                    <span class="locked-notice">🔒 Войдите по паролю, чтобы открыть</span>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <section class="container" id="browsers">
+        <div class="comments-section" style="background: linear-gradient(to right, #ffffff, #f8fafc);">
+            <h2 class="section-title">Совместимость со всеми браузерами</h2>
+            <p style="color: var(--text-muted); font-size: 15px;">
+                Все уроки построены на современных веб-стандартах W3C. Сайты, которые вы создадите по этому курсу, работают без установки дополнительных плагинов в <strong>Google Chrome, Apple Safari, Mozilla Firefox, Microsoft Edge, Opera и Яндекс Браузере</strong> на Windows, macOS, Android и iOS.
+            </p>
+        </div>
+    </section>
+
+    <section class="container" id="comments">
+        <div class="comments-section">
+            <h2 class="section-title">Вопросы и комментарии</h2>
+            <div id="commentFormContainer"></div>
+            <div class="comment-list" id="publicCommentList"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 WebCraft. Обучение созданию кроссбраузерных сайтов с нуля.</p>
+    </footer>
+
+    <nav class="mobile-bottom-nav">
+        <a href="#top">
+            <span class="icon">🏠</span>
+            <span>Главная</span>
+        </a>
+        <a href="#modules">
+            <span class="icon">📚</span>
+            <span>Уроки</span>
+        </a>
+        <a href="#comments">
+            <span class="icon">💬</span>
+            <span>Чат</span>
+        </a>
+        <a href="javascript:void(0)" onclick="openModal()">
+            <span class="icon">🔑</span>
+            <span>Вход</span>
+        </a>
+    </nav>
+
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <h3>Вход на платформу</h3>
+            <div class="form-group">
+                <label for="userNameInput">Ваше имя</label>
+                <input type="text" id="userNameInput" placeholder="Введите имя">
+            </div>
+            <div class="form-group">
+                <label for="passwordInput">Пароль доступа</label>
+                <input type="password" id="passwordInput" placeholder="Введите пароль">
+            </div>
+            <div class="error-msg" id="loginError">Неверный пароль.</div>
+            <div style="display: flex; gap: 10px; margin-top: 18px;">
+                <button class="btn" style="flex: 1;" onclick="handleLogin()">Войти</button>
+                <button class="btn btn-outline" onclick="closeModal()">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="lessonModal" style="align-items: center;">
+        <div class="modal lesson-modal">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                <h3 id="lessonTitle" style="margin: 0;">Название урока</h3>
+                <button class="btn btn-outline" style="padding: 6px 12px;" onclick="closeLesson()">✕</button>
+            </div>
+            <div id="lessonBody" style="font-size: 15px; color: var(--text-main); line-height: 1.7;"></div>
+        </div>
+    </div>
+
+    <script>
+        // SHA-256 хеши паролей (сами пароли в коде не хранятся открытым текстом)
+        const DEV_PASSWORD_HASH = "e38f86ef8bf8e692fe851cd801d28e8ca7df313537d06b5cfeb880b2a5305704";
+
+        const USER_PASSWORD_HASHES = [
+            "a63c4bd49c46f6a3b59fb7e91d424505044954f6c096b1f849892623c2705cd3",
+            "db5a2d61f61bc22f0a5c6ca328725a27d623ab102cf64470be24bcbb91cd5e00",
+            "620660b8685c75d471697c52340cf71a60c945be9df82610c849f419b04a030f",
+            "13af32e078c0d6229b83d03bf111f06df789fe60f2d1b49d9ae2112a985bd4a6",
+            "9f034f5a30164a7cd66e56e5889ba08b70d3e8bd6aa2609349918b6200c2052d",
+            "a6e6361202883635069a6a335fcac393a94750666773d14130f642c249d13058",
+            "2fa8df235e9d91642cb81f8e7d53d8fb539ab2cb71072e940b6ef185cf1b8e85",
+            "905fa30cbcf7708f7c4f0a8008819e5c6443d3247775d618f0872797e8ba0c4f",
+            "a25645cb6c0a214153d56468186c0866f3faeb2c3b3d6516466d031823c97d81",
+            "83d222460b2fa0e52312a9d0b1a4be30743f0d542d401083ae8f014b55143a7d"
+        ];
+
+        const LESSONS_CONTENT = {
+            1: {
+                title: "Модуль 1: HTML и CSS — основа любого сайта",
+                body: `
+                    <p style="margin-bottom: 12px;">Любой сайт в любом браузере строится на трёх технологиях: <strong>HTML</strong> (структура), <strong>CSS</strong> (внешний вид) и <strong>JavaScript</strong> (логика).</p>
+                    <p style="margin-bottom: 12px;"><strong>Шаг 1:</strong> Создайте на компьютере файл <code>index.html</code>.</p>
+                    <p style="margin-bottom: 12px;"><strong>Шаг 2:</strong> Обязательно добавьте в блок <code>&lt;head&gt;</code> тег <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code> — без него мобильные браузеры будут отображать страницу слишком мелко.</p>
+                    <p><strong>Шаг 3:</strong> Откройте файл двойным кликом в любом установленном браузере, чтобы увидеть результат.</p>
+                `
+            },
+            2: {
+                title: "Модуль 2: Адаптивная вёрстка под телефон и ПК",
+                body: `
+                    <p style="margin-bottom: 12px;">Чтобы дизайн подстраивался под устройство индивидуально, используются <strong>CSS медиа-запросы</strong>:</p>
+                    <pre style="background:#0f172a; color:#e2e8f0; padding:12px; border-radius:10px; overflow-x:auto; margin-bottom:12px;">@media (max-width: 768px) {
+  /* Стили только для смартфонов */
+  .grid { grid-template-columns: 1fr; }
+}</pre>
+                    <p>На телефоне элементы выстраиваются в одну колонку, кнопки становятся крупнее под палец, а навигация переносится вниз экрана.</p>
+                `
+            },
+            3: {
+                title: "Модуль 3: JavaScript и интерактивность",
+                body: `
+                    <p style="margin-bottom: 12px;">JavaScript позволяет реагировать на действия пользователя прямо в браузере без отправки данных на сервер.</p>
+                    <p>Например, объект <code>localStorage</code> сохраняет комментарии, настройки темы или прогресс обучения прямо в памяти браузера Chrome, Safari или Firefox.</p>
+                `
+            },
+            4: {
+                title: "Модуль 4: Публикация сайта в интернете",
+                body: `
+                    <p style="margin-bottom: 12px;">Когда файл <code>index.html</code> готов, его нужно разместить на хостинге:</p>
+                    <ul style="padding-left: 20px; margin-bottom: 12px;">
+                        <li><strong>Бесплатные варианты:</strong> GitHub Pages, Vercel, Netlify (отлично подходят для статических сайтов).</li>
+                        <li><strong>Платный хостинг и домен:</strong> регистрация красивого имени (.ru, .com) и загрузка файлов по FTP.</li>
+                    </ul>
+                    <p>Обязательно включите <strong>SSL-сертификат (HTTPS)</strong>, чтобы браузеры не помечали ваш сайт как небезопасный.</p>
+                `
+            }
+        };
+
+        let currentUser = JSON.parse(localStorage.getItem("wc_current_user")) || null;
+        let usersDatabase = JSON.parse(localStorage.getItem("wc_users_db")) || [];
+        let commentsDatabase = JSON.parse(localStorage.getItem("wc_comments_db")) || [
+            {
+                id: 1,
+                author: "Наставник",
+                role: "dev",
+                text: "Привет! Попробуйте открыть этот сайт с телефона и с компьютера — вы увидите два разных адаптированных интерфейса.",
+                date: "03.12.2026"
+            }
+        ];
+
+        async function sha256Hex(str) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(str);
+            const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+        }
+
+        function openModal() {
+            document.getElementById("loginModal").style.display = "flex";
+            document.getElementById("loginError").style.display = "none";
+        }
+
+        function closeModal() {
+            document.getElementById("loginModal").style.display = "none";
+        }
+
+        function openLesson(num) {
+            const lesson = LESSONS_CONTENT[num];
+            if (!lesson) return;
+            document.getElementById("lessonTitle").textContent = lesson.title;
+            document.getElementById("lessonBody").innerHTML = lesson.body;
+            document.getElementById("lessonModal").style.display = "flex";
+        }
+
+        function closeLesson() {
+            document.getElementById("lessonModal").style.display = "none";
+        }
+
+        async function handleLogin() {
+            const nameInput = document.getElementById("userNameInput").value.trim();
+            const passInput = document.getElementById("passwordInput").value.trim();
+            const errorBox = document.getElementById("loginError");
+
+            if (!passInput) {
+                errorBox.textContent = "Введите пароль.";
+                errorBox.style.display = "block";
+                return;
+            }
+
+            if (!window.crypto || !window.crypto.subtle) {
+                errorBox.textContent = "Проверка хеша требует HTTPS или локального открытия файла (file://).";
+                errorBox.style.display = "block";
+                return;
+            }
+
+            const inputHash = await sha256Hex(passInput);
+
+            if (inputHash === DEV_PASSWORD_HASH) {
+                currentUser = {
+                    name: nameInput || "Разработчик",
+                    role: "dev",
+                    keyId: "DEV"
+                };
+                saveAndRefresh();
+                closeModal();
+                return;
+            }
+
+            const userSlot = USER_PASSWORD_HASHES.indexOf(inputHash);
+            if (userSlot !== -1) {
+                if (!nameInput) {
+                    errorBox.textContent = "Укажите ваше имя.";
+                    errorBox.style.display = "block";
+                    return;
+                }
+
+                const keyLabel = "Ключ #" + (userSlot + 1);
+                currentUser = {
+                    name: nameInput,
+                    role: "user",
+                    keyId: keyLabel
+                };
+
+                const existingIndex = usersDatabase.findIndex(u => u.name === nameInput && u.keyId === keyLabel);
+                const record = {
+                    name: nameInput,
+                    keyId: keyLabel,
+                    lastLogin: new Date().toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
+                };
+
+                if (existingIndex > -1) {
+                    usersDatabase[existingIndex] = record;
+                } else {
+                    usersDatabase.push(record);
+                }
+
+                localStorage.setItem("wc_users_db", JSON.stringify(usersDatabase));
+                saveAndRefresh();
+                closeModal();
+            } else {
+                errorBox.textContent = "Неверный пароль доступа.";
+                errorBox.style.display = "block";
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem("wc_current_user");
+            renderUI();
+        }
+
+        function saveAndRefresh() {
+            localStorage.setItem("wc_current_user", JSON.stringify(currentUser));
+            renderUI();
+        }
+
+        function addComment() {
+            const textArea = document.getElementById("newCommentText");
+            const text = textArea.value.trim();
+            if (!text || !currentUser) return;
+
+            commentsDatabase.unshift({
+                id: Date.now(),
+                author: currentUser.name,
+                role: currentUser.role,
+                text: text,
+                date: new Date().toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
+            });
+
+            localStorage.setItem("wc_comments_db", JSON.stringify(commentsDatabase));
+            textArea.value = "";
+            renderUI();
+        }
+
+        function deleteComment(id) {
+            commentsDatabase = commentsDatabase.filter(c => c.id !== id);
+            localStorage.setItem("wc_comments_db", JSON.stringify(commentsDatabase));
+            renderUI();
+        }
+
+        function renderUI() {
+            const authStatus = document.getElementById("authStatus");
+            const devPanel = document.getElementById("devPanel");
+            const commentFormContainer = document.getElementById("commentFormContainer");
+            const moduleAccessBlocks = document.querySelectorAll(".module-access");
+
+            if (currentUser) {
+                const label = currentUser.role === "dev" ? "🛠 Админ" : currentUser.name;
+                authStatus.innerHTML = `
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span style="font-weight: 600; font-size: 13px;">${label}</span>
+                        <button class="btn btn-outline" style="padding: 8px 12px; font-size: 12px;" onclick="logout()">Выйти</button>
+                    </div>
+                `;
+
+                moduleAccessBlocks.forEach(block => {
+                    if (block.dataset.free === "false") {
+                        const lessonNum = block.dataset.lesson;
+                        block.innerHTML = `<button class="btn" onclick="openLesson(${lessonNum})">Открыть урок</button>`;
+                    }
+                });
+
+                commentFormContainer.innerHTML = `
+                    <div class="comment-form">
+                        <textarea id="newCommentText" placeholder="Напишите вопрос от имени ${currentUser.name}..."></textarea>
+                        <button class="btn" onclick="addComment()">Отправить</button>
+                    </div>
+                `;
+            } else {
+                authStatus.innerHTML = `<button class="btn" onclick="openModal()">Войти</button>`;
+
+                moduleAccessBlocks.forEach(block => {
+                    if (block.dataset.free === "false") {
+                        block.innerHTML = `<span class="locked-notice">🔒 Войдите по паролю, чтобы открыть</span>`;
+                    }
+                });
+
+                commentFormContainer.innerHTML = `
+                    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 16px;">
+                        <a href="javascript:void(0)" onclick="openModal()" style="color: var(--primary); font-weight: 700;">Войдите по паролю</a>, чтобы открыть закрытые уроки и писать комментарии.
+                    </p>
+                `;
+            }
+
+            if (currentUser && currentUser.role === "dev") {
+                devPanel.style.display = "block";
+
+                const devUsersList = document.getElementById("devUsersList");
+                document.getElementById("usersCount").textContent = usersDatabase.length;
+
+                devUsersList.innerHTML = usersDatabase.length === 0
+                    ? `<li style="color: #94a3b8;">Пока никто из учеников не входил.</li>`
+                    : usersDatabase.map(u => `
+                        <li>
+                            <div>
+                                <strong>${u.name}</strong><br>
+                                <span style="font-size: 11px; color: #94a3b8;">Слот: <code>${u.keyId || "—"}</code></span>
+                            </div>
+                            <span style="font-size: 11px; color: #94a3b8;">${u.lastLogin}</span>
+                        </li>
+                    `).join("");
+
+                const devCommentsList = document.getElementById("devCommentsList");
+                document.getElementById("devCommentsCount").textContent = commentsDatabase.length;
+
+                devCommentsList.innerHTML = commentsDatabase.map(c => `
+                    <li>
+                        <div>
+                            <strong>${c.author}</strong> <span style="font-size: 11px; color: #94a3b8;">(${c.date})</span><br>
+                            <span>${c.text}</span>
+                        </div>
+                        <button class="btn btn-danger" style="padding: 4px 10px; font-size: 11px;" onclick="deleteComment(${c.id})">Удалить</button>
+                    </li>
+                `).join("");
+            } else {
+                devPanel.style.display = "none";
+            }
+
+            const publicCommentList = document.getElementById("publicCommentList");
+            publicCommentList.innerHTML = commentsDatabase.map(c => `
+                <div class="comment-item">
+                    <div class="comment-header">
+                        <span class="comment-author">${c.author} ${c.role === "dev" ? "⭐" : ""}</span>
+                        <span>${c.date}</span>
+                    </div>
+                    <p style="font-size: 14px;">${c.text}</p>
+                </div>
+            `).join("");
+        }
+
+        renderUI();
+    </script>
+</body>
+  </html>
