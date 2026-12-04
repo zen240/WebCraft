@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebCraft — Создание сайтов на ПК и телефоне</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --accent: #059669;
+            --danger: #dc2626;
+            --bg-main: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #cbd5e1;
+            --radius-lg: 20px;
+            --radius-md: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.15s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-outline {
+            background-color: #ffffff;
+            color: var(--text-main);
+            border: 1.5px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            background-color: #e2e8f0;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: #ffffff;
+        }
+
+        .btn-danger:hover {
+            background-color: #b91c1c;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, var(--primary), #4f46e5);
+            color: #ffffff;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 15px;
+        }
+
+        /* =========================================================
+           ИНТЕРФЕЙС ДЛЯ КОМПЬЮТЕРА (экраны от 769px и шире)
+           ========================================================= */
+        @media (min-width: 769px) {
+            body {
+                padding-bottom: 40px;
+            }
+
+            .mobile-nav {
+                display: none;
+            }
+
+            header {
+                background-color: rgba(255, 255, 255, 0.94);
+                backdrop-filter: blur(10px);
+                padding: 16px 6%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid var(--border);
+                position: sticky;
+                top: 0;
+                z-index: 100;
+            }
+
+            .desktop-nav {
+                display: flex;
+                align-items: center;
+                gap: 24px;
+            }
+
+            .desktop-nav a {
+                text-decoration: none;
+                color: var(--text-muted);
+                font-weight: 600;
+                font-size: 15px;
+            }
+
+            .desktop-nav a:hover {
+                color: var(--primary);
+            }
+
+            .container {
+                max-width: 1160px;
+                margin: 0 auto 44px;
+                padding: 0 24px;
+            }
+
+            .hero {
+                max-width: 1160px;
+                margin: 36px auto 44px;
+                padding: 52px;
+                background-color: var(--bg-card);
+                border-radius: var(--radius-lg);
+                border: 1px solid var(--border);
+                display: grid;
+                grid-template-columns: 1.25fr 0.75fr;
+                gap: 36px;
+                align-items: center;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+                line-height: 1.15;
+                margin-bottom: 14px;
+            }
+
+            .hero p {
+                font-size: 16px;
+                color: var(--text-muted);
+                margin-bottom: 24px;
+            }
+
+            .hero-actions {
+                display: flex;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+
+            .hero-card {
+                background-color: #0f172a;
+                color: #e2e8f0;
+                padding: 24px;
+                border-radius: 16px;
+                font-family: monospace;
+                font-size: 13px;
+                line-height: 1.65;
+            }
+
+            .modules-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 22px;
+            }
+
+            .dev-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+
+            .modal-box {
+                width: 440px;
+                max-width: 92%;
+                border-radius: var(--radius-lg);
+            }
+        }
+
+        /* =========================================================
+           ИНТЕРФЕЙС ДЛЯ ТЕЛЕФОНА (экраны до 768px)
+           ========================================================= */
+        @media (max-width: 768px) {
+            body {
+                padding-bottom: 84px;
+            }
+
+            .desktop-nav {
+                display: none;
+            }
+
+            header {
+                background-color: var(--bg-card);
+                padding: 12px 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid var(--border);
+                position: sticky;
+                top: 0;
+                z-index: 100;
+            }
+
+            .logo {
+                font-size: 17px;
+                gap: 8px;
+            }
+
+            .container {
+                padding: 0 14px;
+                margin-bottom: 24px;
+            }
+
+            .hero {
+                margin: 14px;
+                padding: 22px 18px;
+                background-color: var(--bg-card);
+                border-radius: 16px;
+                border: 1px solid var(--border);
+            }
+
+            .hero h1 {
+                font-size: 23px;
+                line-height: 1.25;
+                margin-bottom: 10px;
+            }
+
+            .hero p {
+                font-size: 14px;
+                color: var(--text-muted);
+                margin-bottom: 16px;
+            }
+
+            .hero-actions {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .hero-actions .btn {
+                width: 100%;
+            }
+
+            .hero-card {
+                display: none;
+            }
+
+            .modules-grid {
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .module-card .btn {
+                width: 100%;
+            }
+
+            .dev-grid {
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .mobile-nav {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background-color: #ffffff;
+                border-top: 1px solid var(--border);
+                display: flex;
+                justify-content: space-around;
+                padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+                z-index: 150;
+            }
+
+            .mobile-nav a,
+            .mobile-nav button {
+                background: none;
+                border: none;
+                text-decoration: none;
+                color: var(--text-muted);
+                font-size: 11px;
+                font-weight: 600;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 2px;
+                cursor: pointer;
+            }
+
+            .mobile-nav span.ico {
+                font-size: 18px;
+            }
+
+            .modal-backdrop {
+                align-items: flex-end !important;
+            }
+
+            .modal-box {
+                width: 100% !important;
+                max-width: 100% !important;
+                border-radius: 22px 22px 0 0 !important;
+                padding: 22px 18px 28px !important;
+            }
+        }
+
+        /* =========================================================
+           ОБЩИЕ КОМПОНЕНТЫ
+           ========================================================= */
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .module-card {
+            background-color: var(--bg-card);
+            padding: 22px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            background-color: #dbeafe;
+            color: var(--primary);
+        }
+
+        .badge.free {
+            background-color: #d1fae5;
+            color: var(--accent);
+        }
+
+        .badge.phone {
+            background-color: #fef3c7;
+            color: #b45309;
+        }
+
+        .module-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .module-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .locked-box {
+            background-color: #f8fafc;
+            border: 1px dashed var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .panel-card {
+            background-color: var(--bg-card);
+            padding: 22px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .comment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 85px;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            font-size: 15px;
+            resize: vertical;
+        }
+
+        textarea:focus,
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .comment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .comment-item {
+            background-color: var(--bg-main);
+            padding: 12px 14px;
+            border-radius: 10px;
+        }
+
+        .comment-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .comment-author {
+            font-weight: 700;
+            color: var(--text-main);
+            font-size: 14px;
+        }
+
+        #devPanel {
+            display: none;
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 22px;
+            border-radius: 16px;
+            margin-top: 16px;
+            border: 2px solid var(--primary);
+        }
+
+        .dev-box {
+            background-color: #1e293b;
+            padding: 14px;
+            border-radius: 12px;
+        }
+
+        .dev-box h3 {
+            font-size: 15px;
+            color: #93c5fd;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .dev-list {
+            list-style: none;
+            max-height: 260px;
+            overflow-y: auto;
+            font-size: 13px;
+        }
+
+        .dev-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(15, 23, 42, 0.55);
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+        }
+
+        .modal-box {
+            background-color: var(--bg-card);
+            padding: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .lesson-box {
+            width: 680px;
+            max-width: 94%;
+            max-height: 85vh;
+            overflow-y: auto;
+            border-radius: 18px !important;
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            font-size: 16px;
+        }
+
+        .error-text {
+            color: var(--danger);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px 14px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <header id="top">
+        <a href="#top" class="logo">
+            <span class="logo-badge">&lt;/&gt;</span>
+            <span>WebCraft</span>
+        </a>
+
+        <nav class="desktop-nav">
+            <a href="#modules">Все уроки</a>
+            <a href="#phone-track">Создание на телефоне</a>
+            <a href="#comments">Комментарии</a>
+        </nav>
+
+        <div id="authHeader">
+            <button class="btn" type="button" onclick="openAuthModal()">Войти</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <section id="devPanel">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                <div>
+                    <h2 style="font-size:20px;">🛠 Панель разработчика</h2>
+                    <p style="font-size:13px; color:#94a3b8;">Все вошедшие пользователи и комментарии.</p>
+                </div>
+                <button class="btn btn-danger" type="button" onclick="logoutUser()">Выйти</button>
+            </div>
+
+            <div class="dev-grid">
+                <div class="dev-box">
+                    <h3>👥 Пользователи (<span id="devUsersCount">0</span>)</h3>
+                    <ul class="dev-list" id="devUsersList"></ul>
+                </div>
+
+                <div class="dev-box">
+                    <h3>💬 Комментарии (<span id="devCommentsCount">0</span>)</h3>
+                    <ul class="dev-list" id="devCommentsList"></ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section class="hero">
+        <div>
+            <h1>Создавайте сайты на компьютере и прямо на телефоне</h1>
+            <p>Универсальный курс для любых браузеров: учимся писать HTML, CSS и JavaScript, настраиваем адаптивность и разбираем пошаговую разработку со смартфона.</p>
+            <div class="hero-actions">
+                <a href="#modules" class="btn">Открыть программу</a>
+                <a href="#phone-track" class="btn btn-outline">Уроки для телефона</a>
+            </div>
+        </div>
+
+        <div class="hero-card">
+            <div style="color:#64748b; margin-bottom:8px;">// Универсальный шаблон для любого браузера</div>
+            <div>&lt;!DOCTYPE html&gt;</div>
+            <div>&lt;html lang="ru"&gt;</div>
+            <div>&nbsp;&nbsp;&lt;head&gt;</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</div>
+            <div>&nbsp;&nbsp;&lt;/head&gt;</div>
+            <div>&nbsp;&nbsp;&lt;body&gt;Привет, мир!&lt;/body&gt;</div>
+            <div>&lt;/html&gt;</div>
+        </div>
+    </section>
+
+    <main class="container" id="modules">
+        <h2 class="section-title">Основной курс (ПК и любой браузер)</h2>
+        <div class="modules-grid">
+            <article class="module-card">
+                <div>
+                    <span class="badge free">Урок 1 • Бесплатно</span>
+                    <h3>HTML и CSS с нуля в любом браузере</h3>
+                    <p>Создаём файл index.html, подключаем стили и проверяем страницу в Chrome, Firefox, Safari, Edge или любом другом браузере.</p>
+                </div>
+                <div class="lesson-slot" data-free="true" data-lesson="1">
+                    <button class="btn" type="button" onclick="openLesson(1)">Открыть урок</button>
+                </div>
+            </article>
+
+            <article class="module-card">
+                <div>
+                    <span class="badge">Урок 2 • По паролю</span>
+                    <h3>Адаптивная вёрстка под экран телефона и ПК</h3>
+                    <p>Используем медиа-запросы @media и гибкие сетки, чтобы сайт не разъезжался на маленьких и больших экранах.</p>
+                </div>
+                <div class="lesson-slot" data-free="false" data-lesson="2">
+                    <div class="locked-box">🔒 Войдите по паролю, чтобы открыть</div>
+                </div>
+            </article>
+
+            <article class="module-card">
+                <div>
+                    <span class="badge">Урок 3 • По паролю</span>
+                    <h3>JavaScript и сохранение данных</h3>
+                    <p>Добавляем интерактив, обработчики кнопок и сохранение данных в браузере через localStorage.</p>
+                </div>
+                <div class="lesson-slot" data-free="false" data-lesson="3">
+                    <div class="locked-box">🔒 Войдите по паролю, чтобы открыть</div>
+                </div>
+            </article>
+
+            <article class="module-card">
+                <div>
+                    <span class="badge">Урок 4 • По паролю</span>
+                    <h3>Публикация сайта в интернет</h3>
+                    <p>Выбираем хостинг и домен, загружаем файлы и проверяем работу сайта по HTTPS в разных браузерах.</p>
+                </div>
+                <div class="lesson-slot" data-free="false" data-lesson="4">
+                    <div class="locked-box">🔒 Войдите по паролю, чтобы открыть</div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <section class="container" id="phone-track">
+        <h2 class="section-title">Создание сайта на телефоне</h2>
+        <div class="modules-grid">
+            <article class="module-card">
+                <div>
+                    <span class="badge phone">Мобильный урок 5 • По паролю</span>
+                    <h3>Как писать и редактировать код на смартфоне</h3>
+                    <p>Подбираем удобный редактор кода и файловый менеджер на Android/iOS, настраиваем сохранение в .html без автозамены кавычек.</p>
+                </div>
+                <div class="lesson-slot" data-free="false" data-lesson="5">
+                    <div class="locked-box">🔒 Войдите по паролю, чтобы открыть</div>
+                </div>
+            </article>
+
+            <article class="module-card">
+                <div>
+                    <span class="badge phone">Мобильный урок 6 • По паролю</span>
+                    <h3>Предпросмотр, отладка и запуск сайта с телефона</h3>
+                    <p>Открываем готовый сайт прямо в мобильном браузере, проверяем вёрстку на разных ориентациях экрана и выкладываем в сеть с телефона.</p>
+                </div>
+                <div class="lesson-slot" data-free="false" data-lesson="6">
+                    <div class="locked-box">🔒 Войдите по паролю, чтобы открыть</div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="container" id="comments">
+        <div class="panel-card">
+            <h2 class="section-title">Вопросы и комментарии</h2>
+            <div id="commentFormArea"></div>
+            <div class="comment-list" id="publicComments"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 WebCraft — Обучение созданию сайтов для любых браузеров на ПК и телефоне.</p>
+    </footer>
+
+    <nav class="mobile-nav">
+        <a href="#top"><span class="ico">🏠</span><span>Главная</span></a>
+        <a href="#modules"><span class="ico">💻</span><span>Курс</span></a>
+        <a href="#phone-track"><span class="ico">📱</span><span>Телефон</span></a>
+        <a href="#comments"><span class="ico">💬</span><span>Чат</span></a>
+        <button type="button" onclick="openAuthModal()"><span class="ico">🔑</span><span>Вход</span></button>
+    </nav>
+
+    <!-- Модальное окно входа -->
+    <div class="modal-backdrop" id="authModal">
+        <div class="modal-box">
+            <h3 style="font-size:20px; margin-bottom:14px;">Вход по паролю</h3>
+            <div class="field">
+                <label for="authName">Ваше имя</label>
+                <input type="text" id="authName" placeholder="Например: Артём" autocomplete="name">
+            </div>
+            <div class="field">
+                <label for="authPassword">Пароль</label>
+                <input type="password" id="authPassword" placeholder="Введите пароль" autocomplete="current-password">
+            </div>
+            <div class="error-text" id="authError">Неверный пароль или не указано имя.</div>
+            <div style="display:flex; gap:10px; margin-top:16px;">
+                <button class="btn" style="flex:1;" type="button" onclick="loginUser()">Войти</button>
+                <button class="btn btn-outline" type="button" onclick="closeAuthModal()">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно урока -->
+    <div class="modal-backdrop" id="lessonModal" style="align-items:center;">
+        <div class="modal-box lesson-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
+                <h3 id="lessonModalTitle" style="font-size:19px;">Урок</h3>
+                <button class="btn btn-outline" style="padding:6px 12px;" type="button" onclick="closeLessonModal()">✕</button>
+            </div>
+            <div id="lessonModalBody" style="font-size:15px; color:var(--text-main);"></div>
+        </div>
+    </div>
+
+    <script>
+        const DEV_PASS = "папакороль108";
+        const USER_PASSES = [
+            "WebStart#2026",
+            "PhoneCode$41",
+            "HtmlMaster!88",
+            "CssGrid@53",
+            "JsRunner#19",
+            "MobileSite$74",
+            "BrowserPro!27",
+            "TagCraft@95",
+            "FlexLayout#62",
+            "NetLaunch$38"
+        ];
+
+        const LESSONS = {
+            1: {
+                title: "Урок 1: HTML и CSS с нуля в любом браузере",
+                html: `
+                    <p style="margin-bottom:10px;">Создайте папку проекта и файл <strong>index.html</strong>. Вставьте базовый код:</p>
+                    <pre style="background:#0f172a; color:#e2e8f0; padding:12px; border-radius:10px; overflow-x:auto; margin-bottom:12px;">&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Мой сайт&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Привет из браузера!&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+                    <p>Откройте этот файл в любом браузере — вы увидите свою первую страницу.</p>
+                `
+            },
+            2: {
+                title: "Урок 2: Адаптивная вёрстка под экран телефона и ПК",
+                html: `
+                    <p style="margin-bottom:10px;">Чтобы интерфейс подстраивался под ширину экрана, используйте CSS-правило <code>@media</code>:</p>
+                    <pre style="background:#0f172a; color:#e2e8f0; padding:12px; border-radius:10px; overflow-x:auto; margin-bottom:12px;">.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+@media (max-width: 768px) {
+  .cards { grid-template-columns: 1fr; }
+}</pre>
+                    <p>На широких экранах блоки идут в две колонки, а на телефонах выстраиваются друг за другом.</p>
+                `
+            },
+            3: {
+                title: "Урок 3: JavaScript и сохранение данных",
+                html: `
+                    <p style="margin-bottom:10px;">JavaScript отвечает за действия на странице: нажатия кнопок, открытие окон и работу с данными.</p>
+                    <p>С помощью <code>localStorage.setItem("ключ", "значение")</code> можно сохранять настройки и списки прямо в памяти браузера пользователя.</p>
+                `
+            },
+            4: {
+                title: "Урок 4: Публикация сайта в интернет",
+                html: `
+                    <p style="margin-bottom:10px;">Чтобы сайт открывался по ссылке у других людей:</p>
+                    <ol style="padding-left:20px; margin-bottom:10px;">
+                        <li>Соберите файлы (<code>index.html</code>, стили, картинки) в одной папке.</li>
+                        <li>Загрузите на хостинг или платформу статического хостинга.</li>
+                        <li>Проверьте работу по <strong>HTTPS</strong> на ПК и смартфоне.</li>
+                    </ol>
+                `
+            },
+            5: {
+                title: "Мобильный урок 5: Как писать и редактировать код на телефоне",
+                html: `
+                    <p style="margin-bottom:10px;">Создать сайт можно полностью с телефона без компьютера:</p>
+                    <ol style="padding-left:20px; margin-bottom:10px;">
+                        <li><strong>Редактор кода:</strong> установите редактор с подсветкой синтаксиса (например, Acode, Trebedit или другой редактор кода для вашего смартфона). Обычные заметки не подходят — они могут портить кавычки и сохранять файл не в том формате.</li>
+                        <li><strong>Отключите «умные кавычки» и автозамену</strong> в клавиатуре при наборе тегов <code>&lt;</code>, <code>&gt;</code>, <code>"</code> и <code>'</code>.</li>
+                        <li><strong>Создайте папку</strong> <code>my-site</code> во внутренней памяти телефона и сохраните внутри файл <code>index.html</code> в кодировке <strong>UTF-8</strong>.</li>
+                    </ol>
+                `
+            },
+            6: {
+                title: "Мобильный урок 6: Предпросмотр, отладка и запуск сайта с телефона",
+                html: `
+                    <p style="margin-bottom:10px;">Как проверить и запустить сайт прямо со смартфона:</p>
+                    <ol style="padding-left:20px; margin-bottom:10px;">
+                        <li><strong>Запуск превью:</strong> нажмите кнопку запуска предпросмотра в редакторе кода или откройте файл <code>index.html</code> через файловый менеджер в браузере.</li>
+                        <li><strong>Проверка адаптивности:</strong> поверните телефон горизонтально и обратно вертикально, проверьте размер шрифтов (от 14–16px для основного текста) и удобство нажатия кнопок пальцем.</li>
+                        <li><strong>Публикация с телефона:</strong> загрузите файлы <code>index.html</code> и дополнительные ресурсы через мобильный браузер или файловый клиент на выбранный хостинг.</li>
+                    </ol>
+                `
+            }
+        };
+
+        let currentUser = JSON.parse(localStorage.getItem("wc2_user")) || null;
+        let usersLog = JSON.parse(localStorage.getItem("wc2_users")) || [];
+        let commentsLog = JSON.parse(localStorage.getItem("wc2_comments")) || [
+            {
+                id: 1,
+                author: "Наставник",
+                role: "dev",
+                text: "Добро пожаловать! Проверьте вход по паролю и посмотрите уроки по созданию сайта на телефоне.",
+                date: "04.12.2026"
+            }
+        ];
+
+        function openAuthModal() {
+            document.getElementById("authError").style.display = "none";
+            document.getElementById("authModal").style.display = "flex";
+            document.getElementById("authPassword").focus();
+        }
+
+        function closeAuthModal() {
+            document.getElementById("authModal").style.display = "none";
+        }
+
+        function openLesson(num) {
+            const item = LESSONS[num];
+            if (!item) return;
+            document.getElementById("lessonModalTitle").textContent = item.title;
+            document.getElementById("lessonModalBody").innerHTML = item.html;
+            document.getElementById("lessonModal").style.display = "flex";
+        }
+
+        function closeLessonModal() {
+            document.getElementById("lessonModal").style.display = "none";
+        }
+
+        function loginUser() {
+            const nameVal = document.getElementById("authName").value.trim();
+            const passVal = document.getElementById("authPassword").value.trim();
+            const errEl = document.getElementById("authError");
+
+            if (!passVal) {
+                errEl.textContent = "Введите пароль.";
+                errEl.style.display = "block";
+                return;
+            }
+
+            if (passVal === DEV_PASS) {
+                currentUser = {
+                    name: nameVal || "Разработчик",
+                    role: "dev",
+                    slot: "DEV"
+                };
+                persistSession();
+                closeAuthModal();
+                return;
+            }
+
+            const idx = USER_PASSES.indexOf(passVal);
+            if (idx !== -1) {
+                if (!nameVal) {
+                    errEl.textContent = "Укажите ваше имя.";
+                    errEl.style.display = "block";
+                    return;
+                }
+
+                const slotName = "Пароль #" + (idx + 1);
+                currentUser = {
+                    name: nameVal,
+                    role: "user",
+                    slot: slotName
+                };
+
+                const nowStr = new Date().toLocaleString("ru-RU", {
+                    day: "2-digit",
+                    month: "2-digit",
+                    hour: "2-digit",
+                    minute: "2-digit"
+                });
+
+                const existingIdx = usersLog.findIndex(u => u.name === nameVal && u.slot === slotName);
+                const entry = { name: nameVal, slot: slotName, lastLogin: nowStr };
+
+                if (existingIdx > -1) {
+                    usersLog[existingIdx] = entry;
+                } else {
+                    usersLog.push(entry);
+                }
+
+                localStorage.setItem("wc2_users", JSON.stringify(usersLog));
+                persistSession();
+                closeAuthModal();
+            } else {
+                errEl.textContent = "Неверный пароль. Проверьте раскладку и регистр.";
+                errEl.style.display = "block";
+            }
+        }
+
+        function logoutUser() {
+            currentUser = null;
+            localStorage.removeItem("wc2_user");
+            renderAll();
+        }
+
+        function persistSession() {
+            localStorage.setItem("wc2_user", JSON.stringify(currentUser));
+            renderAll();
+        }
+
+        function submitComment() {
+            const ta = document.getElementById("commentInput");
+            if (!ta || !currentUser) return;
+            const txt = ta.value.trim();
+            if (!txt) return;
+
+            commentsLog.unshift({
+                id: Date.now(),
+                author: currentUser.name,
+                role: currentUser.role,
+                text: txt,
+                date: new Date().toLocaleString("ru-RU", {
+                    day: "2-digit",
+                    month: "2-digit",
+                    hour: "2-digit",
+                    minute: "2-digit"
+                })
+            });
+
+            localStorage.setItem("wc2_comments", JSON.stringify(commentsLog));
+            ta.value = "";
+            renderAll();
+        }
+
+        function removeComment(id) {
+            commentsLog = commentsLog.filter(c => c.id !== id);
+            localStorage.setItem("wc2_comments", JSON.stringify(commentsLog));
+            renderAll();
+        }
+
+        function renderAll() {
+            const authHeader = document.getElementById("authHeader");
+            const devPanel = document.getElementById("devPanel");
+            const commentFormArea = document.getElementById("commentFormArea");
+            const slots = document.querySelectorAll(".lesson-slot");
+
+            if (currentUser) {
+                const who = currentUser.role === "dev" ? "🛠 Разработчик" : currentUser.name;
+                authHeader.innerHTML = `
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span style="font-size:13px; font-weight:700;">${who}</span>
+                        <button class="btn btn-outline" style="padding:8px 12px; font-size:12px;" type="button" onclick="logoutUser()">Выйти</button>
+                    </div>
+                `;
+
+                slots.forEach(slot => {
+                    if (slot.dataset.free === "false") {
+                        const num = slot.dataset.lesson;
+                        slot.innerHTML = `<button class="btn" type="button" onclick="openLesson(${num})">Открыть урок</button>`;
+                    }
+                });
+
+                commentFormArea.innerHTML = `
+                    <div class="comment-form">
+                        <textarea id="commentInput" placeholder="Напишите комментарий от имени ${currentUser.name}..."></textarea>
+                        <button class="btn" style="width:fit-content;" type="button" onclick="submitComment()">Отправить</button>
+                    </div>
+                `;
+            } else {
+                authHeader.innerHTML = `<button class="btn" type="button" onclick="openAuthModal()">Войти</button>`;
+
+                slots.forEach(slot => {
+                    if (slot.dataset.free === "false") {
+                        slot.innerHTML = `<div class="locked-box">🔒 Войдите по паролю, чтобы открыть</div>`;
+                    }
+                });
+
+                commentFormArea.innerHTML = `
+                    <p style="font-size:14px; color:var(--text-muted); margin-bottom:14px;">
+                        <a href="javascript:void(0)" onclick="openAuthModal()" style="color:var(--primary); font-weight:700;">Войдите по паролю</a>, чтобы открыть закрытые уроки и оставлять комментарии.
+                    </p>
+                `;
+            }
+
+            if (currentUser && currentUser.role === "dev") {
+                devPanel.style.display = "block";
+
+                const usersListEl = document.getElementById("devUsersList");
+                document.getElementById("devUsersCount").textContent = usersLog.length;
+
+                usersListEl.innerHTML = usersLog.length === 0
+                    ? `<li style="color:#94a3b8;">Пока никто не входил.</li>`
+                    : usersLog.map(u => `
+                        <li>
+                            <div>
+                                <strong>${u.name}</strong><br>
+                                <span style="font-size:11px; color:#94a3b8;">${u.slot}</span>
+                            </div>
+                            <span style="font-size:11px; color:#94a3b8;">${u.lastLogin}</span>
+                        </li>
+                    `).join("");
+
+                const commentsListEl = document.getElementById("devCommentsList");
+                document.getElementById("devCommentsCount").textContent = commentsLog.length;
+
+                commentsListEl.innerHTML = commentsLog.map(c => `
+                    <li>
+                        <div>
+                            <strong>${c.author}</strong> <span style="font-size:11px; color:#94a3b8;">(${c.date})</span><br>
+                            <span>${c.text}</span>
+                        </div>
+                        <button class="btn btn-danger" style="padding:5px 10px; font-size:11px;" type="button" onclick="removeComment(${c.id})">Удалить</button>
+                    </li>
+                `).join("");
+            } else {
+                devPanel.style.display = "none";
+            }
+
+            const pubCommentsEl = document.getElementById("publicComments");
+            pubCommentsEl.innerHTML = commentsLog.map(c => `
+                <div class="comment-item">
+                    <div class="comment-meta">
+                        <span class="comment-author">${c.author} ${c.role === "dev" ? "⭐" : ""}</span>
+                        <span>${c.date}</span>
+                    </div>
+                    <p style="font-size:14px;">${c.text}</p>
+                </div>
+            `).join("");
+        }
+
+        renderAll();
+    </script>
+</body>
+  </html>
